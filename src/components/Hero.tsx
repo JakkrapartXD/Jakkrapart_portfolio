@@ -2,15 +2,45 @@ import { Button } from "@/components/ui/button";
 import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar";
 import { ArrowDown, Github, Linkedin, Mail, Phone, MapPin } from "lucide-react";
 import heroBg from "@/assets/hero-bg-earth.jpg";
-import profilePhoto from "@/assets/profile-photo.jpg";
+import profilePhoto from "@/assets/profile-photo.png";
 import { useLanguage } from "@/contexts/LanguageContext";
+import { useState, useEffect } from "react";
 
 const Hero = () => {
   const { t } = useLanguage()
+  const [scrollY, setScrollY] = useState(0);
+  const [opacity, setOpacity] = useState(1);
   
   const scrollToProjects = () => {
     document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth' });
   };
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY;
+      setScrollY(currentScrollY);
+      
+      // Calculate opacity based on scroll position
+      const heroHeight = window.innerHeight;
+      const fadeStart = heroHeight * 0.3; // Start fading at 30% of hero height
+      const fadeEnd = heroHeight * 0.8; // Completely fade at 80% of hero height
+      
+      if (currentScrollY <= fadeStart) {
+        setOpacity(1);
+      } else if (currentScrollY >= fadeEnd) {
+        setOpacity(0);
+      } else {
+        const fadeProgress = (currentScrollY - fadeStart) / (fadeEnd - fadeStart);
+        setOpacity(1 - fadeProgress);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
+  }, []);
 
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
@@ -27,7 +57,7 @@ const Hero = () => {
         <div className="animate-fade-in">
           {/* Profile Photo */}
           <div className="mb-8 flex justify-center">
-            <Avatar className="w-32 h-32 md:w-40 md:h-40 border-4 border-primary/20 shadow-lg">
+            <Avatar className="w-64 h-64 md:w-80 md:h-80 border-4 border-primary/20 shadow-lg">
               <AvatarImage src={profilePhoto} alt="Profile Photo" className="object-cover" />
               <AvatarFallback className="bg-surface text-foreground text-2xl font-semibold">
                 CD
@@ -43,9 +73,6 @@ const Hero = () => {
             {t.hero.subtitle}
           </p>
           
-          <p className="text-xl md:text-2xl text-foreground-muted mb-8 max-w-2xl mx-auto">
-            {t.hero.description}
-          </p>
           
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <Button 
@@ -68,35 +95,36 @@ const Hero = () => {
                 {t.hero.github}
               </Button>
               
-              <Button 
-                variant="outline" 
-                size="lg"
-                className="border-border-hover hover:border-primary hover:bg-primary/10"
-                onClick={() => window.open('mailto:jakkrapart.x78@gmail.com', '_blank')}
-              >
-                <Mail className="w-5 h-5 mr-2" />
-                {t.hero.contactMe}
-              </Button>
-            </div>
-            
-            {/* Contact Info */}
-            <div className="flex flex-col sm:flex-row gap-6 text-sm text-foreground-muted mt-8">
-              <div className="flex items-center gap-2">
-                <Phone className="w-4 h-4" />
-                <span>{t.hero.phone}</span>
-              </div>
-              <div className="flex items-center gap-2">
-                <MapPin className="w-4 h-4" />
-                <span>{t.hero.location}</span>
-              </div>
             </div>
           </div>
         </div>
         
+        {/* Contact Info */}
+        <div className="flex flex-col sm:flex-row gap-6 text-sm text-foreground-muted mt-12 justify-center">
+          <div className="flex items-center gap-2">
+            <Mail className="w-4 h-4" />
+            <span>jakkrapart.x78@gmail.com</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Phone className="w-4 h-4" />
+            <span>{t.hero.phone}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <MapPin className="w-4 h-4" />
+            <span>{t.hero.location}</span>
+          </div>
+        </div>
+        
         {/* Scroll indicator */}
-        <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <div className="w-6 h-10 border-2 border-primary rounded-full flex justify-center">
-            <div className="w-1 h-3 bg-primary rounded-full mt-2"></div>
+        <div 
+          className="absolute bottom-8 left-1/2 transform -translate-x-1/2 transition-all duration-300 ease-out"
+          style={{
+            opacity: opacity,
+            transform: `translateX(-50%) translateY(${Math.min(scrollY * 0.3, 200)}px)`
+          }}
+        >
+          <div className="w-6 h-10 border-2 border-primary/60 rounded-full flex justify-center bg-background/80 backdrop-blur-sm">
+            <div className="w-1 h-3 bg-primary/80 rounded-full mt-2 animate-pulse"></div>
           </div>
         </div>
       </div>

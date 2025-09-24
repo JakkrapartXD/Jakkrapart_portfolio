@@ -41,6 +41,30 @@ export interface Translations {
     }
   }
   
+  // About Section
+  about: {
+    title: string
+    subtitle: string
+    frontend: string
+    mobile: string
+    backend: string
+    design: string
+    projects: string
+    experience: string
+    satisfaction: string
+    education: string
+    softwareEngineering: string
+    rmutl: string
+    bachelorDegree: string
+    currentlyStudying: string
+    networkComputer: string
+    cmtc: string
+    diploma: string
+    graduate: string
+    computerTechnology: string
+    vocational: string
+  }
+  
   // Contact Section
   contact: {
     title: string
@@ -72,7 +96,7 @@ export const translations: Record<Language, Translations> = {
       contact: 'ติดต่อ',
     },
     hero: {
-      title: 'MR.Jakkrapart Inpook',
+      title: 'Jakkrapart Inpook',
       subtitle: 'นักศึกษา Software Engineering',
       description: 'นักศึกษา Software Engineering ที่มีความหลงใหลในการสร้างโซลูชันที่สร้างสรรค์ผ่านการเขียนโค้ด',
       contactMe: 'ติดต่อผม',
@@ -90,16 +114,38 @@ export const translations: Record<Language, Translations> = {
       viewCode: 'ดูโค้ด',
       clinicPos: {
         title: 'Clinic POS & Back-Office',
-        description: 'ระบบ POS สำหรับคลินิก จัดการสต็อก รายงาน และข้อมูลผู้ป่วย',
+        description: 'พัฒนา Clinic POS system สำหรับจัดการสต็อก รายงาน และข้อมูลผู้ป่วย สร้าง frontend ด้วย Next.js และ Tailwind CSS เพื่อให้มี interface ที่ใช้งานง่าย เชื่อมต่อกับ backend ผ่าน GraphQL APIs พัฒนา backend ด้วย Bun + Elysia.js สำหรับ CRUD operations, authentication และ role-based access control เก็บข้อมูลอย่างปลอดภัยด้วย PostgreSQL และ Google Cloud Storage เพื่อความน่าเชื่อถือและการปกป้องข้อมูลผู้ป่วย',
       },
       electronicsSim: {
         title: 'Electronic Division Simulator (3D)',
-        description: 'โปรเจคจำลองแผนกอิเล็กทรอนิกส์แบบ 3D พร้อมมินิเกมเพื่อการเรียนรู้',
+        description: 'พัฒนาเป็นส่วนหนึ่งของโปรเจคทีมที่วิทยาลัยเทคนิคเชียงใหม่ จำลองแผนกอิเล็กทรอนิกส์แบบ 3D พร้อมมินิเกมแบบ interactive เพื่อการเรียนรู้',
       },
       robloxGame: {
         title: 'Roblox Game Project',
-        description: 'เกมจำลองแผนกอิเล็กทรอนิกส์ใน Roblox พร้อมมินิเกมเพื่อเสริมการเรียนรู้',
+        description: 'สร้างการจำลองแผนกอิเล็กทรอนิกส์ใน Roblox รวมถึงมินิเกมเพื่อเสริมการเรียนรู้',
       },
+    },
+    about: {
+      title: 'เกี่ยวกับฉัน',
+      subtitle: 'ผมเป็นนักศึกษาชั้นปีที่ 3 สาขาวิศวกรรมซอฟต์แวร์ ที่มีผลการเรียนโดดเด่นด้านการเขียนโปรแกรม การพัฒนาเว็บไซต์ และเทคโนโลยีเชิงสร้างสรรค์ มีทักษะในหลายภาษาและframework พร้อมด้วยความมุ่งมั่นในการเรียนรู้อย่างต่อเนื่อง การทำงานเป็นทีม และการนำความรู้ไปประยุกต์ใช้กับความท้าทายในโลกจริง',
+      frontend: 'Frontend',
+      mobile: 'Mobile',
+      backend: 'Backend',
+      design: 'Design',
+      projects: 'โปรเจค',
+      experience: 'ปีประสบการณ์',
+      satisfaction: 'ความพึงพอใจ',
+      education: 'การศึกษา',
+      softwareEngineering: 'วิศวกรรมซอฟต์แวร์',
+      rmutl: 'มหาวิทยาลัยเทคโนโลยีราชมงคลล้านนา',
+      bachelorDegree: 'ปริญญาตรี',
+      currentlyStudying: 'กำลังศึกษา',
+      networkComputer: 'เทคโนโลยีเครือข่ายคอมพิวเตอร์',
+      cmtc: 'วิทยาลัยเทคนิคเชียงใหม่',
+      diploma: 'ประกาศนียบัตรวิชาชีพชั้นสูง',
+      graduate: 'จบการศึกษา',
+      computerTechnology: 'เทคโนโลยีคอมพิวเตอร์',
+      vocational: 'ประกาศนียบัตรวิชาชีพ',
     },
     contact: {
       title: 'ติดต่อผม',
@@ -129,7 +175,7 @@ export const translations: Record<Language, Translations> = {
       contact: 'Contact',
     },
     hero: {
-      title: 'MR.Jakkrapart Inpook',
+      title: 'Jakkrapart Inpook',
       subtitle: 'Software Engineering Student',
       description: 'Software Engineering student passionate about creating innovative solutions through code.',
       contactMe: 'Contact Me',
@@ -147,16 +193,38 @@ export const translations: Record<Language, Translations> = {
       viewCode: 'View Code',
       clinicPos: {
         title: 'Clinic POS & Back-Office',
-        description: 'Clinic POS system for inventory management, reporting, and patient data storage',
+        description: 'Developed a Clinic POS system for inventory/stock management, back-office reporting, and patient data storage. Built the frontend with Next.js and Tailwind CSS for a user-friendly clinic interface. Integrated with the backend using GraphQL APIs. Implemented the backend with Bun + Elysia.js for CRUD operations, authentication, and role-based access control. Stored data securely with PostgreSQL and Google Cloud Storage to ensure reliability and patient data protection.',
       },
       electronicsSim: {
         title: 'Electronic Division Simulator (3D)',
-        description: '3D simulation of Electronics Division with interactive mini-games for learning',
+        description: 'Developed as part of a team project at Chiang Mai Technical College, simulating the Electronics Division with interactive mini-games.',
       },
       robloxGame: {
         title: 'Roblox Game Project',
-        description: 'Roblox game simulating Electronics Department with mini-games to enhance learning',
+        description: 'Created a simulation of the Electronics Department including mini-games to enhance learning.',
       },
+    },
+    about: {
+      title: 'About Me',
+      subtitle: 'Third-year Software Engineering student with strong academic performance in programming, web development, and creative technologies. Skilled in multiple programming languages and frameworks, with a passion for continuous learning, teamwork, and applying knowledge to real-world challenges.',
+      frontend: 'Frontend',
+      mobile: 'Mobile',
+      backend: 'Backend',
+      design: 'Design',
+      projects: 'Projects',
+      experience: 'Years Experience',
+      satisfaction: 'Satisfaction',
+      education: 'Education',
+      softwareEngineering: 'Software Engineering',
+      rmutl: 'Rajamangala University of Technology Lanna',
+      bachelorDegree: "Bachelor's Degree",
+      currentlyStudying: 'Currently Studying',
+      networkComputer: 'Network Computer',
+      cmtc: 'Chiang Mai Technical College',
+      diploma: 'Diploma / Higher Vocational Certificate',
+      graduate: 'Graduate',
+      computerTechnology: 'Computer Technology Program',
+      vocational: 'Vocational Certificate',
     },
     contact: {
       title: 'Contact Me',
