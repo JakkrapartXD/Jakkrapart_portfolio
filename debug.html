@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debug - Portfolio</title>
+</head>
+<body>
+    <h1>Debug Test</h1>
+    <div id="root">
+        <p>If you see this, React is not loading properly.</p>
+        <p>Check console for errors.</p>
+    </div>
+    
+    <script>
+        console.log('Debug script loaded');
+        console.log('Root element:', document.getElementById('root'));
+        
+        // Test if we can load the built files
+        const script = document.createElement('script');
+        script.src = './dist/assets/index-DXCCt4eC.js';
+        script.onload = () => console.log('Main script loaded successfully');
+        script.onerror = (e) => console.error('Failed to load main script:', e);
+        document.head.appendChild(script);
+        
+        const link = document.createElement('link');
+        link.rel = 'stylesheet';
+        link.href = './dist/assets/index-CuFRxa-l.css';
+        link.onload = () => console.log('CSS loaded successfully');
+        link.onerror = (e) => console.error('Failed to load CSS:', e);
+        document.head.appendChild(link);
+    </script>
+</body>
+</html>
