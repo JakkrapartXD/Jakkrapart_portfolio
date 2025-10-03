@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create OG Image</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+        }
+        
+        .preview {
+            width: 1200px;
+            height: 630px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: relative;
+            margin: 20px auto;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+        
+        .content {
+            text-align: center;
+            padding: 40px;
+            max-width: 1000px;
+        }
+        
+        .name {
+            font-size: 64px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .title {
+            font-size: 32px;
+            margin-bottom: 20px;
+            opacity: 0.9;
+        }
+        
+        .subtitle {
+            font-size: 20px;
+            opacity: 0.8;
+            line-height: 1.4;
+            margin-bottom: 30px;
+        }
+        
+        .tech-stack {
+            font-size: 18px;
+            opacity: 0.7;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .tech-item {
+            background: rgba(255,255,255,0.2);
+            padding: 8px 16px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .instructions {
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        
+        .download-btn {
+            background: #667eea;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        
+        .download-btn:hover {
+            background: #5a6fd8;
+        }
+    </style>
+</head>
+<body>
+    <div class="instructions">
+        <h2>Open Graph Image Preview</h2>
+        <p>นี่คือตัวอย่างรูป Open Graph ที่จะแสดงเมื่อแชร์ลิงก์</p>
+        <p>ขนาด: 1200x630 pixels (มาตรฐาน Open Graph)</p>
+    </div>
+    
+    <div class="preview" id="og-preview">
+        <div class="content">
+            <div class="name">Jakkrapart Inpook</div>
+            <div class="title">Software Engineering Student</div>
+            <div class="subtitle">Portfolio ของนักพัฒนาเว็บไซต์และแอปพลิเคชันมืออาชีพ</div>
+            <div class="tech-stack">
+                <span class="tech-item">React</span>
+                <span class="tech-item">TypeScript</span>
+                <span class="tech-item">Next.js</span>
+                <span class="tech-item">Node.js</span>
+            </div>
+        </div>
+    </div>
+    
+    <div class="instructions">
+        <h3>วิธีสร้างรูป PNG:</h3>
+        <ol>
+            <li>คลิกขวาที่รูปด้านบน</li>
+            <li>เลือก "Save image as..." หรือ "บันทึกรูปเป็น..."</li>
+            <li>ตั้งชื่อไฟล์เป็น "og-image.png"</li>
+            <li>บันทึกในโฟลเดอร์ public/</li>
+        </ol>
+        
+        <button class="download-btn" onclick="downloadImage()">ดาวน์โหลดรูป</button>
+        <button class="download-btn" onclick="copyToClipboard()">คัดลอก HTML</button>
+    </div>
+
+    <script>
+        function downloadImage() {
+            const canvas = document.createElement('canvas');
+            const ctx = canvas.getContext('2d');
+            const preview = document.getElementById('og-preview');
+            
+            canvas.width = 1200;
+            canvas.height = 630;
+            
+            // Create gradient background
+            const gradient = ctx.createLinearGradient(0, 0, 1200, 630);
+            gradient.addColorStop(0, '#667eea');
+            gradient.addColorStop(1, '#764ba2');
+            
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 1200, 630);
+            
+            // Add text
+            ctx.fillStyle = 'white';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            
+            // Name
+            ctx.font = 'bold 64px Arial';
+            ctx.fillText('Jakkrapart Inpook', 600, 200);
+            
+            // Title
+            ctx.font = '32px Arial';
+            ctx.fillText('Software Engineering Student', 600, 280);
+            
+            // Subtitle
+            ctx.font = '20px Arial';
+            ctx.fillText('Portfolio ของนักพัฒนาเว็บไซต์และแอปพลิเคชันมืออาชีพ', 600, 350);
+            
+            // Tech stack
+            ctx.font = '18px Arial';
+            ctx.fillText('React • TypeScript • Next.js • Node.js', 600, 420);
+            
+            // Download
+            const link = document.createElement('a');
+            link.download = 'og-image.png';
+            link.href = canvas.toDataURL();
+            link.click();
+        }
+        
+        function copyToClipboard() {
+            const html = `
+<meta property="og:image" content="https://jakkrapartxd.github.io/Jakkrapart_portfolio/og-image.png" />
+<meta name="twitter:image" content="https://jakkrapartxd.github.io/Jakkrapart_portfolio/og-image.png" />
+            `;
+            navigator.clipboard.writeText(html).then(() => {
+                alert('คัดลอก HTML แล้ว!');
+            });
+        }
+    </script>
+</body>
+</html>
